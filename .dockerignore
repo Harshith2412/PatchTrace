@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!patchtrace/
+!patchtrace/*.py
+!cases/
+!cases/*.json
+!lab/
+!lab/baseline.json
+!lab/candidate.json
+!lab/candidate.sha256

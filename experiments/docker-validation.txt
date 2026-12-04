@@ -1,0 +1,3 @@
+PYTHON=python3.12 sh lab/run.sh
+permission denied while trying to connect to the docker API at unix:///Users/harshithmadhavaram/.docker/run/docker.sock
+make: *** [lab] Error 1

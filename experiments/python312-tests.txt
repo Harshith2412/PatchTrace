@@ -1,0 +1,34 @@
+python3.12 -m unittest discover -s tests -v
+test_assess_and_invalid_version (test_cli.CliTests.test_assess_and_invalid_version) ... {"event": "command_failed", "error": "expected a numeric upstream major.minor.patch version"}
+ok
+test_compose_isolation (test_cli.CliTests.test_compose_isolation) ... ok
+test_demo_report_and_benchmark_validation (test_cli.CliTests.test_demo_report_and_benchmark_validation) ... {"event": "command_failed", "error": "evidence database does not exist"}
+{"event": "command_failed", "error": "runs must be between 1 and 100"}
+{"event": "investigation_started", "run": "b4df765c5902413da3dfe5ea66a49266"}
+{"event": "investigation_finished", "run": "b4df765c5902413da3dfe5ea66a49266", "status": "passed"}
+ok
+test_backend_prerequisite (test_patchtrace.AdvisoryTests.test_backend_prerequisite) ... ok
+test_catalog (test_patchtrace.AdvisoryTests.test_catalog) ... ok
+test_distribution_suffix_requires_other_evidence (test_patchtrace.AdvisoryTests.test_distribution_suffix_requires_other_evidence) ... ok
+test_duplicate_case (test_patchtrace.AdvisoryTests.test_duplicate_case) ... ok
+test_invalid_case (test_patchtrace.AdvisoryTests.test_invalid_case) ... ok
+test_version_boundaries (test_patchtrace.AdvisoryTests.test_version_boundaries) ... ok
+test_inventory_diff (test_patchtrace.ArtifactTests.test_inventory_diff) ... ok
+test_patch_conflict_and_integrity (test_patchtrace.ArtifactTests.test_patch_conflict_and_integrity) ... ok
+test_runtime_identity (test_patchtrace.ArtifactTests.test_runtime_identity) ... ok
+test_timeout_is_recorded (test_patchtrace.ArtifactTests.test_timeout_is_recorded) ... ok
+test_authorization (test_patchtrace.DeploymentTests.test_authorization) ... ok
+test_digest_mismatch_blocks_deployment (test_patchtrace.DeploymentTests.test_digest_mismatch_blocks_deployment) ... ok
+test_evidence_persists_on_reopen (test_patchtrace.DeploymentTests.test_evidence_persists_on_reopen) ... ok
+test_full_simulated_experiment (test_patchtrace.DeploymentTests.test_full_simulated_experiment) ... {"event": "investigation_started", "run": "5269b2bef8794f849f0d6075d5abf3df"}
+{"event": "investigation_finished", "run": "5269b2bef8794f849f0d6075d5abf3df", "status": "passed"}
+ok
+test_openssl_checks_with_diagnostic_controls (test_patchtrace.DeploymentTests.test_openssl_checks_with_diagnostic_controls) ... ok
+test_regression_blocks_deployment (test_patchtrace.DeploymentTests.test_regression_blocks_deployment) ... ok
+test_rollback_restores_baseline (test_patchtrace.DeploymentTests.test_rollback_restores_baseline) ... ok
+test_rollback_restores_most_recent_verified_state (test_patchtrace.DeploymentTests.test_rollback_restores_most_recent_verified_state) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.350s
+
+OK

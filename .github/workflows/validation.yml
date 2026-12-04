@@ -1,0 +1,41 @@
+name: PatchTrace validation
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make setup
+      - run: .venv/bin/ruff check patchtrace tests
+      - run: |
+          mkdir -p out
+          .venv/bin/coverage run --branch --source=patchtrace -m pytest -q --junitxml=out/tests.xml
+          .venv/bin/coverage report
+          .venv/bin/coverage json -o out/coverage.json
+      - run: make benchmark report
+      - run: make lab
+      - uses: anchore/sbom-action/download-syft@v0
+      - name: Generate image SBOM
+        run: syft "docker:$(cat out/image-id.txt)" -o syft-json=out/lab.sbom.json
+      - uses: anchore/scan-action@v6
+        id: scan
+        with:
+          sbom: out/lab.sbom.json
+          fail-build: false
+          output-format: json
+      - run: cp "${{ steps.scan.outputs.json }}" out/lab.grype.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: patchtrace-evidence
+          path: out/

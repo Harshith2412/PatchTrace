@@ -1,0 +1,523 @@
+{
+  "summary": {
+    "runs": 3,
+    "passed_runs": 3,
+    "failed_runs": 0,
+    "unfinished_runs": 0,
+    "advisory_samples": 33,
+    "matching_advisory_expectations": 33,
+    "version_only_false_positives": 6,
+    "insufficient_evidence": 3,
+    "certificate_checks_passed": 12,
+    "certificate_checks_executed": 12,
+    "successful_simulated_deployments": 3,
+    "verified_simulated_rollbacks": 3,
+    "median_experiment_seconds": 0.2748792499769479
+  },
+  "runs": [
+    {
+      "id": "839703e01bba4624aee812b5262b016a",
+      "timestamp": "2026-12-04T02:04:01.889570+00:00",
+      "status": "passed",
+      "evidence": {
+        "public_cases": [
+          "CVE-2023-46219",
+          "CVE-2024-2004",
+          "CVE-2024-2466"
+        ],
+        "public_cve_remediation": "unknown",
+        "public_artifacts_evaluated": 0,
+        "artifact_kind": "local simulation configuration",
+        "advisory_samples": [
+          {
+            "case": "CVE-2023-46219",
+            "version": "7.84.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2023-46219",
+            "version": "8.4.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2023-46219",
+            "version": "8.5.0",
+            "backend": "openssl",
+            "version_only_affected": false,
+            "expected": "outside_range",
+            "assessment": "outside_range"
+          },
+          {
+            "case": "CVE-2024-2004",
+            "version": "7.85.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2024-2004",
+            "version": "8.6.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2024-2004",
+            "version": "8.7.0",
+            "backend": "openssl",
+            "version_only_affected": false,
+            "expected": "outside_range",
+            "assessment": "outside_range"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.5.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "prerequisite_absent",
+            "assessment": "prerequisite_absent"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.6.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "prerequisite_absent",
+            "assessment": "prerequisite_absent"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.7.0",
+            "backend": "openssl",
+            "version_only_affected": false,
+            "expected": "outside_range",
+            "assessment": "outside_range"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.6.0",
+            "backend": "mbedtls",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.6.0",
+            "backend": null,
+            "version_only_affected": true,
+            "expected": "unknown",
+            "assessment": "unknown"
+          }
+        ],
+        "certificate_checks": [
+          {
+            "name": "trusted_chain",
+            "passed": true,
+            "trust_store": "trusted.pem",
+            "trust_store_digest": "sha256:476af23a4bef2c306035e8a1d4e404d06376aecf54d84b825c9940fb5725e33b",
+            "exit_code": 0,
+            "stdout": "leaf.pem: OK\n",
+            "stderr": "",
+            "duration_seconds": 0.009783583926036954
+          },
+          {
+            "name": "untrusted_ca",
+            "passed": true,
+            "trust_store": "other.pem",
+            "trust_store_digest": "sha256:adf63560d097f13b7426844a2f5a2719b89ab21220a83ebb4bff939816613aac",
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "CN=service.patchtrace.test\nerror 20 at 0 depth lookup: unable to get local issuer certificate\nerror leaf.pem: verification failed\n",
+            "duration_seconds": 0.00959425000473857
+          },
+          {
+            "name": "hostname_mismatch",
+            "passed": true,
+            "trust_store": "trusted.pem",
+            "trust_store_digest": "sha256:476af23a4bef2c306035e8a1d4e404d06376aecf54d84b825c9940fb5725e33b",
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "CN=service.patchtrace.test\nerror 62 at 0 depth lookup: hostname mismatch\nerror leaf.pem: verification failed\n",
+            "duration_seconds": 0.009178249980323017
+          },
+          {
+            "name": "expired_leaf",
+            "passed": true,
+            "trust_store": "trusted.pem",
+            "trust_store_digest": "sha256:476af23a4bef2c306035e8a1d4e404d06376aecf54d84b825c9940fb5725e33b",
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "CN=service.patchtrace.test\nerror 10 at 0 depth lookup: certificate has expired\nerror leaf.pem: verification failed\n",
+            "duration_seconds": 0.009688750025816262
+          }
+        ],
+        "deployments": [
+          {
+            "status": "verified",
+            "previous_id": "sha256:416cd3bccae7e5d51d33a9117b58d8f83474e7ba04ae25a560dc8419e89fa04d",
+            "expected_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "observed_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "active_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "health_passed": true,
+            "rollback_verified": false
+          },
+          {
+            "status": "rolled_back",
+            "previous_id": "sha256:416cd3bccae7e5d51d33a9117b58d8f83474e7ba04ae25a560dc8419e89fa04d",
+            "expected_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "observed_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "active_id": "sha256:416cd3bccae7e5d51d33a9117b58d8f83474e7ba04ae25a560dc8419e89fa04d",
+            "health_passed": false,
+            "rollback_verified": true
+          }
+        ],
+        "duration_seconds": 0.2748792499769479
+      }
+    },
+    {
+      "id": "2fd2be42970f41dcad233321be057ab6",
+      "timestamp": "2026-12-04T02:04:02.165336+00:00",
+      "status": "passed",
+      "evidence": {
+        "public_cases": [
+          "CVE-2023-46219",
+          "CVE-2024-2004",
+          "CVE-2024-2466"
+        ],
+        "public_cve_remediation": "unknown",
+        "public_artifacts_evaluated": 0,
+        "artifact_kind": "local simulation configuration",
+        "advisory_samples": [
+          {
+            "case": "CVE-2023-46219",
+            "version": "7.84.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2023-46219",
+            "version": "8.4.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2023-46219",
+            "version": "8.5.0",
+            "backend": "openssl",
+            "version_only_affected": false,
+            "expected": "outside_range",
+            "assessment": "outside_range"
+          },
+          {
+            "case": "CVE-2024-2004",
+            "version": "7.85.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2024-2004",
+            "version": "8.6.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2024-2004",
+            "version": "8.7.0",
+            "backend": "openssl",
+            "version_only_affected": false,
+            "expected": "outside_range",
+            "assessment": "outside_range"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.5.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "prerequisite_absent",
+            "assessment": "prerequisite_absent"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.6.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "prerequisite_absent",
+            "assessment": "prerequisite_absent"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.7.0",
+            "backend": "openssl",
+            "version_only_affected": false,
+            "expected": "outside_range",
+            "assessment": "outside_range"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.6.0",
+            "backend": "mbedtls",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.6.0",
+            "backend": null,
+            "version_only_affected": true,
+            "expected": "unknown",
+            "assessment": "unknown"
+          }
+        ],
+        "certificate_checks": [
+          {
+            "name": "trusted_chain",
+            "passed": true,
+            "trust_store": "trusted.pem",
+            "trust_store_digest": "sha256:af0dccad51c2c154af2d114a1b81a0ac8287362496ba3e4bc73ed73f93c35315",
+            "exit_code": 0,
+            "stdout": "leaf.pem: OK\n",
+            "stderr": "",
+            "duration_seconds": 0.00930583302397281
+          },
+          {
+            "name": "untrusted_ca",
+            "passed": true,
+            "trust_store": "other.pem",
+            "trust_store_digest": "sha256:c2d546fe9eae7fb30b9952f73ddc5fb199ba9a3296465ade46c8159951181a65",
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "CN=service.patchtrace.test\nerror 20 at 0 depth lookup: unable to get local issuer certificate\nerror leaf.pem: verification failed\n",
+            "duration_seconds": 0.008876290987245739
+          },
+          {
+            "name": "hostname_mismatch",
+            "passed": true,
+            "trust_store": "trusted.pem",
+            "trust_store_digest": "sha256:af0dccad51c2c154af2d114a1b81a0ac8287362496ba3e4bc73ed73f93c35315",
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "CN=service.patchtrace.test\nerror 62 at 0 depth lookup: hostname mismatch\nerror leaf.pem: verification failed\n",
+            "duration_seconds": 0.008956582983955741
+          },
+          {
+            "name": "expired_leaf",
+            "passed": true,
+            "trust_store": "trusted.pem",
+            "trust_store_digest": "sha256:af0dccad51c2c154af2d114a1b81a0ac8287362496ba3e4bc73ed73f93c35315",
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "CN=service.patchtrace.test\nerror 10 at 0 depth lookup: certificate has expired\nerror leaf.pem: verification failed\n",
+            "duration_seconds": 0.008976499899290502
+          }
+        ],
+        "deployments": [
+          {
+            "status": "verified",
+            "previous_id": "sha256:416cd3bccae7e5d51d33a9117b58d8f83474e7ba04ae25a560dc8419e89fa04d",
+            "expected_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "observed_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "active_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "health_passed": true,
+            "rollback_verified": false
+          },
+          {
+            "status": "rolled_back",
+            "previous_id": "sha256:416cd3bccae7e5d51d33a9117b58d8f83474e7ba04ae25a560dc8419e89fa04d",
+            "expected_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "observed_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "active_id": "sha256:416cd3bccae7e5d51d33a9117b58d8f83474e7ba04ae25a560dc8419e89fa04d",
+            "health_passed": false,
+            "rollback_verified": true
+          }
+        ],
+        "duration_seconds": 0.2501513329334557
+      }
+    },
+    {
+      "id": "dce9e157e3ae4314acecdcb62a092922",
+      "timestamp": "2026-12-04T02:04:02.416483+00:00",
+      "status": "passed",
+      "evidence": {
+        "public_cases": [
+          "CVE-2023-46219",
+          "CVE-2024-2004",
+          "CVE-2024-2466"
+        ],
+        "public_cve_remediation": "unknown",
+        "public_artifacts_evaluated": 0,
+        "artifact_kind": "local simulation configuration",
+        "advisory_samples": [
+          {
+            "case": "CVE-2023-46219",
+            "version": "7.84.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2023-46219",
+            "version": "8.4.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2023-46219",
+            "version": "8.5.0",
+            "backend": "openssl",
+            "version_only_affected": false,
+            "expected": "outside_range",
+            "assessment": "outside_range"
+          },
+          {
+            "case": "CVE-2024-2004",
+            "version": "7.85.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2024-2004",
+            "version": "8.6.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2024-2004",
+            "version": "8.7.0",
+            "backend": "openssl",
+            "version_only_affected": false,
+            "expected": "outside_range",
+            "assessment": "outside_range"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.5.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "prerequisite_absent",
+            "assessment": "prerequisite_absent"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.6.0",
+            "backend": "openssl",
+            "version_only_affected": true,
+            "expected": "prerequisite_absent",
+            "assessment": "prerequisite_absent"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.7.0",
+            "backend": "openssl",
+            "version_only_affected": false,
+            "expected": "outside_range",
+            "assessment": "outside_range"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.6.0",
+            "backend": "mbedtls",
+            "version_only_affected": true,
+            "expected": "affected_by_advisory",
+            "assessment": "affected_by_advisory"
+          },
+          {
+            "case": "CVE-2024-2466",
+            "version": "8.6.0",
+            "backend": null,
+            "version_only_affected": true,
+            "expected": "unknown",
+            "assessment": "unknown"
+          }
+        ],
+        "certificate_checks": [
+          {
+            "name": "trusted_chain",
+            "passed": true,
+            "trust_store": "trusted.pem",
+            "trust_store_digest": "sha256:979965714557d6cd964cf748b0eb297db8af74f3d88b8a07169d47ac539531fc",
+            "exit_code": 0,
+            "stdout": "leaf.pem: OK\n",
+            "stderr": "",
+            "duration_seconds": 0.008604166912846267
+          },
+          {
+            "name": "untrusted_ca",
+            "passed": true,
+            "trust_store": "other.pem",
+            "trust_store_digest": "sha256:8847469d7757bc082e45d09af904a81cd93be084726fdd724a0351fa53a73bdb",
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "CN=service.patchtrace.test\nerror 20 at 0 depth lookup: unable to get local issuer certificate\nerror leaf.pem: verification failed\n",
+            "duration_seconds": 0.007885208004154265
+          },
+          {
+            "name": "hostname_mismatch",
+            "passed": true,
+            "trust_store": "trusted.pem",
+            "trust_store_digest": "sha256:979965714557d6cd964cf748b0eb297db8af74f3d88b8a07169d47ac539531fc",
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "CN=service.patchtrace.test\nerror 62 at 0 depth lookup: hostname mismatch\nerror leaf.pem: verification failed\n",
+            "duration_seconds": 0.009726708987727761
+          },
+          {
+            "name": "expired_leaf",
+            "passed": true,
+            "trust_store": "trusted.pem",
+            "trust_store_digest": "sha256:979965714557d6cd964cf748b0eb297db8af74f3d88b8a07169d47ac539531fc",
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "CN=service.patchtrace.test\nerror 10 at 0 depth lookup: certificate has expired\nerror leaf.pem: verification failed\n",
+            "duration_seconds": 0.007897374918684363
+          }
+        ],
+        "deployments": [
+          {
+            "status": "verified",
+            "previous_id": "sha256:416cd3bccae7e5d51d33a9117b58d8f83474e7ba04ae25a560dc8419e89fa04d",
+            "expected_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "observed_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "active_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "health_passed": true,
+            "rollback_verified": false
+          },
+          {
+            "status": "rolled_back",
+            "previous_id": "sha256:416cd3bccae7e5d51d33a9117b58d8f83474e7ba04ae25a560dc8419e89fa04d",
+            "expected_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "observed_id": "sha256:99184cb29f01d878e314d053c0103f03f7c60177b59c1e07e2f2f4cc395289ae",
+            "active_id": "sha256:416cd3bccae7e5d51d33a9117b58d8f83474e7ba04ae25a560dc8419e89fa04d",
+            "health_passed": false,
+            "rollback_verified": true
+          }
+        ],
+        "duration_seconds": 0.34197545796632767
+      }
+    }
+  ]
+}
